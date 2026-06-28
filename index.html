@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeTest — Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;600&family=Fira+Code:wght@300;400;500;700&family=Source+Code+Pro:wght@300;400;600;700&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-bracket">[</span>TYPE<span class="logo-accent">TEST</span><span class="logo-bracket">]</span>
+      </div>
+      <p class="tagline">measure your speed. sharpen your accuracy.</p>
+    </header>
+
+    <!-- Difficulty & Mode Controls -->
+    <section class="controls">
+      <div class="control-group">
+        <label class="control-label">DIFFICULTY</label>
+        <div class="btn-group" id="difficultyBtns">
+          <button class="btn-option active" data-diff="easy">Easy</button>
+          <button class="btn-option" data-diff="medium">Medium</button>
+          <button class="btn-option" data-diff="hard">Hard</button>
+          <button class="btn-option" data-diff="expert">Expert</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label class="control-label">TIME</label>
+        <div class="btn-group" id="timeBtns">
+          <button class="btn-option" data-time="15">15s</button>
+          <button class="btn-option active" data-time="30">30s</button>
+          <button class="btn-option" data-time="60">60s</button>
+        </div>
+      </div>
+      <!-- Customise toggle -->
+      <div class="control-group" style="margin-left:auto">
+        <label class="control-label" style="opacity:0">·</label>
+        <button class="btn-option" id="customiseToggle" aria-expanded="false" aria-controls="customisePanel">
+          ⚙ Customise
+        </button>
+      </div>
+    </section>
+
+    <!-- Customise Panel -->
+    <section class="customise-panel" id="customisePanel" hidden>
+      <div class="customise-grid">
+
+        <!-- Theme -->
+        <div class="cust-group">
+          <label class="control-label">THEME</label>
+          <div class="theme-options" id="themeBtns">
+            <button class="theme-swatch active" data-theme="dark"    title="Dark" style="--sw:#0f1117;--sw2:#00e5c8"></button>
+            <button class="theme-swatch"        data-theme="light"   title="Light" style="--sw:#f0f2f8;--sw2:#6c63ff"></button>
+            <button class="theme-swatch"        data-theme="hc"      title="High Contrast" style="--sw:#000000;--sw2:#ffff00"></button>
+            <button class="theme-swatch"        data-theme="dusk"    title="Dusk" style="--sw:#1e1228;--sw2:#f97bbd"></button>
+            <button class="theme-swatch"        data-theme="forest"  title="Forest" style="--sw:#0d1a0f;--sw2:#52e37a"></button>
+            <button class="theme-swatch"        data-theme="sepia"   title="Sepia" style="--sw:#f4ede0;--sw2:#c97a3a"></button>
+          </div>
+        </div>
+
+        <!-- Font family -->
+        <div class="cust-group">
+          <label class="control-label">FONT</label>
+          <div class="btn-group" id="fontBtns">
+            <button class="btn-option active" data-font="JetBrains Mono">JetBrains</button>
+            <button class="btn-option" data-font="Fira Code">Fira Code</button>
+            <button class="btn-option" data-font="Source Code Pro">Source Code</button>
+            <button class="btn-option" data-font="Roboto Mono">Roboto</button>
+          </div>
+        </div>
+
+        <!-- Font size -->
+        <div class="cust-group">
+          <label class="control-label">FONT SIZE</label>
+          <div class="size-slider-wrap">
+            <span class="size-label">Aa</span>
+            <input type="range" id="fontSizeSlider" min="12" max="24" value="17" step="1" class="size-slider" />
+            <span class="size-label" style="font-size:1.15rem">Aa</span>
+            <span class="size-value" id="fontSizeValue">17px</span>
+          </div>
+        </div>
+
+        <!-- Sound -->
+        <div class="cust-group">
+          <label class="control-label">SOUND</label>
+          <div class="btn-group" id="soundBtns">
+            <button class="btn-option active" data-sound="off">Off</button>
+            <button class="btn-option" data-sound="soft">Soft</button>
+            <button class="btn-option" data-sound="mechanical">Mechanical</button>
+            <button class="btn-option" data-sound="typewriter">Typewriter</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat">
+        <span class="stat-value" id="wpmDisplay">—</span>
+        <span class="stat-label">WPM</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="accuracyDisplay">—</span>
+        <span class="stat-label">ACC</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat timer-stat">
+        <span class="stat-value" id="timerDisplay">30</span>
+        <span class="stat-label">SEC</span>
+        <div class="timer-track">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="errorsDisplay">0</span>
+        <span class="stat-label">ERR</span>
+      </div>
+    </section>
+
+    <!-- Typing Area -->
+    <section class="typing-section">
+      <div class="difficulty-badge" id="difficultyBadge">EASY</div>
+      <div class="text-display" id="textDisplay" aria-label="Text to type"></div>
+      <textarea
+        class="type-input"
+        id="typeInput"
+        placeholder="Click here and start typing..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Type here"
+      ></textarea>
+    </section>
+
+    <!-- Result Modal -->
+    <div class="result-overlay" id="resultOverlay">
+      <div class="result-card">
+        <div class="result-header">
+          <span class="result-icon" id="resultIcon">⚡</span>
+          <h2 class="result-title">Test Complete</h2>
+        </div>
+        <div class="result-stats">
+          <div class="result-stat">
+            <span class="result-val" id="finalWpm">—</span>
+            <span class="result-lbl">WPM</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-val" id="finalAcc">—</span>
+            <span class="result-lbl">Accuracy</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-val" id="finalErrors">—</span>
+            <span class="result-lbl">Errors</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-val" id="finalChars">—</span>
+            <span class="result-lbl">Chars</span>
+          </div>
+        </div>
+        <div class="result-grade" id="resultGrade"></div>
+        <button class="btn-restart" id="restartBtn">Retry  ↺</button>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="bottom-bar">
+      <button class="btn-reset" id="resetBtn">↺ Reset</button>
+      <span class="hint">Press <kbd>Tab</kbd> to reset anytime</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
